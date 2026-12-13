@@ -1,6 +1,8 @@
 # Despliegue en Vercel + Supabase
 
-Desde el entorno donde se construyó este repositorio, `api.vercel.com` y `api.supabase.com` están bloqueados por la red. Por eso **no existe proyecto en Vercel ni en Supabase**, ni URL de producción. Estos son los pasos para que el titular lo haga desde su propia cuenta.
+**Vercel:** publicado el 2026-12-13 en el proyecto `paymex-safe` → https://paymex-safe.vercel.app (modo demo, sin Supabase).
+
+**Supabase:** pendiente. Sigue el paso 1 y luego agrega las variables del paso 2.3 al proyecto `paymex-safe` en Vercel y vuelve a desplegar.
 
 > No compartas contraseñas por chat. Si quieres que un agente lo haga, usa un token de API con permisos mínimos entregado por un mecanismo seguro, y revócalo al terminar.
 

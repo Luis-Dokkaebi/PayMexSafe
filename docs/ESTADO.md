@@ -9,7 +9,7 @@
 | Seguro de carga | **Solicitud sin enviar** | Sin aseguradora integrada; no se emiten pólizas |
 | Coberturas FX | **Comparativo analítico** | Sin contraparte integrada; no se envían órdenes |
 | Supabase | **Esquema y RLS probados en PostgreSQL local** | Proyecto real pendiente de autorización |
-| Vercel | **Pendiente** | Sin URL de producción |
+| Vercel | **Publicado (demo)** | https://paymex-safe.vercel.app · proyecto `paymex-safe` · 2026-12-13 |
 | Perfiles del marketplace | **Demo, sin verificar** | |
 | Equipo humano | **0 personas verificadas** | |
 | Video de referencia de la sala | **No recibido** | La sala se diseñó desde la descripción escrita |
@@ -33,7 +33,8 @@ Capturas en `docs/screenshots/`.
 
 | Tema | Decisión |
 |---|---|
-| Vercel y Supabase | La red de este entorno bloquea sus APIs. No se pidieron ni aceptaron contraseñas. El titular despliega con [DESPLIEGUE.md](DESPLIEGUE.md) o entrega un token por un mecanismo seguro |
+| Vercel | Publicado con token de API del titular en el proyecto nuevo `paymex-safe`; ningún proyecto existente se modificó. Verificado: rutas principales 200, `/api/health` 200, sin errores de consola |
+| Supabase | Pendiente: falta crear el proyecto y cargar `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` y `SUPABASE_SERVICE_ROLE_KEY` en Vercel |
 | "Matemáticas como Medallion" | Sus métodos son privados; no se afirma replicarlos. Se implementó matemática publicada (cohomología de grafos y pegado de covarianzas) con garantías verificables |
 | Distribución de agentes sugerida (suma 130) | Se agregó el dominio N (7 agentes de coherencia estructural) para llegar a 137 |
 | Etapa 22 | Diseño nuevo, marcado como tal |

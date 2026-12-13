@@ -2,7 +2,7 @@
 
 Plataforma de **riesgo cambiario y seguro de mercancía** para importadores mexicanos, con una **sala de 137 agentes** que procesa un expediente de importación de punta a punta, un **laboratorio actuarial** y **Pay Mex Solution** (consultoría de software con agentes).
 
-> **Estado honesto:** todo lo que corre hoy es **DEMO / SIMULACIÓN** con datos ficticios. No hay cotizaciones de mercado en vivo, no se emiten pólizas, no se envían órdenes de derivados ni se mueven fondos. No existe todavía una URL de producción: el despliegue en Vercel y la base en Supabase requieren autorización del titular (ver [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md)).
+> **Estado honesto:** todo lo que corre hoy es **DEMO / SIMULACIÓN** con datos ficticios. No hay cotizaciones de mercado en vivo, no se emiten pólizas, no se envían órdenes de derivados ni se mueven fondos. Publicado en Vercel: **https://paymex-safe.vercel.app** (modo demo). Supabase aún no está conectado: el formulario de `/solution` responde 503 hasta configurarlo (ver [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md)).
 
 ## Qué incluye
 
