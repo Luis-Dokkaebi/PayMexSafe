@@ -1,0 +1,42 @@
+{
+  "name": "pay-mex-safe",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pay Mex Safe — protección cambiaria y de mercancía, Pay Mex Actuarial y Pay Mex Solution",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "coverage": "vitest run --coverage",
+    "graph:run": "tsx worker/run-graph.ts",
+    "db:seed": "tsx scripts/gen-seed.ts",
+    "docs:gen": "tsx scripts/gen-docs.ts",
+    "db:test": "bash supabase/tests/run-local.sh"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@langchain/core": "^1.5.4",
+    "@langchain/langgraph": "^1.8.0",
+    "@supabase/supabase-js": "^2.120.0",
+    "next": "^15.5.29",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitest/coverage-v8": "^3.2.7",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
+    "typescript": "5.9",
+    "vitest": "^3.2.7"
+  }
+}
