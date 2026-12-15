@@ -2,6 +2,7 @@ import Link from "next/link";
 import { GraphPreview } from "@/components/GraphPreview";
 import { Badge, Section } from "@/components/ui";
 import { DOMAIN_SUMMARY } from "@/lib/agents/catalog";
+import { OrquestacionN4 } from "@/components/OrquestacionN4";
 
 const PILLARS = [
   {
@@ -33,6 +34,7 @@ const PILLARS = [
 export default function Home() {
   return (
     <>
+      <OrquestacionN4 sitio="Pay Mex Safe" modulo="Seguro de tipo de cambio y mercancía" />
       <section className="grid-glow relative overflow-hidden bg-night-950 text-slate-100">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 lg:grid-cols-[1.05fr_1fr] lg:py-24">
           <div>
