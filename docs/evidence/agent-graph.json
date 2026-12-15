@@ -1,0 +1,2122 @@
+{
+ "nodes": [
+  {
+   "id": "AG-001",
+   "slug": "orchestrator",
+   "name": "Orquestador central",
+   "domain": "A",
+   "kind": "orquestador",
+   "stage": 1
+  },
+  {
+   "id": "AG-002",
+   "slug": "planner",
+   "name": "Planificador de expediente",
+   "domain": "A",
+   "kind": "reglas",
+   "stage": 1
+  },
+  {
+   "id": "AG-003",
+   "slug": "router",
+   "name": "Enrutador de tareas",
+   "domain": "A",
+   "kind": "determinista",
+   "stage": 1
+  },
+  {
+   "id": "AG-004",
+   "slug": "checkpoints",
+   "name": "Gestor de checkpoints",
+   "domain": "A",
+   "kind": "determinista",
+   "stage": 1
+  },
+  {
+   "id": "AG-005",
+   "slug": "retries",
+   "name": "Controlador de reintentos y timeouts",
+   "domain": "A",
+   "kind": "reglas",
+   "stage": 1
+  },
+  {
+   "id": "AG-006",
+   "slug": "concurrency",
+   "name": "Controlador de concurrencia",
+   "domain": "A",
+   "kind": "reglas",
+   "stage": 1
+  },
+  {
+   "id": "AG-007",
+   "slug": "hitl",
+   "name": "Coordinador human-in-the-loop",
+   "domain": "A",
+   "kind": "humano_en_ciclo",
+   "stage": 20
+  },
+  {
+   "id": "AG-008",
+   "slug": "evolution",
+   "name": "Gobernador de autoevolución",
+   "domain": "A",
+   "kind": "reglas",
+   "stage": 21
+  },
+  {
+   "id": "AG-009",
+   "slug": "kyc_person",
+   "name": "Verificador de identidad (persona física)",
+   "domain": "B",
+   "kind": "reglas",
+   "stage": 2
+  },
+  {
+   "id": "AG-010",
+   "slug": "kyb",
+   "name": "Verificador de persona moral (KYB)",
+   "domain": "B",
+   "kind": "reglas",
+   "stage": 2
+  },
+  {
+   "id": "AG-011",
+   "slug": "rfc",
+   "name": "Validador RFC / constancia fiscal",
+   "domain": "B",
+   "kind": "reglas",
+   "stage": 2
+  },
+  {
+   "id": "AG-012",
+   "slug": "curp",
+   "name": "Validador CURP",
+   "domain": "B",
+   "kind": "reglas",
+   "stage": 2
+  },
+  {
+   "id": "AG-013",
+   "slug": "representative",
+   "name": "Validador de representante y poderes",
+   "domain": "B",
+   "kind": "reglas",
+   "stage": 2
+  },
+  {
+   "id": "AG-014",
+   "slug": "consent",
+   "name": "Gestor de consentimientos",
+   "domain": "B",
+   "kind": "determinista",
+   "stage": 2
+  },
+  {
+   "id": "AG-015",
+   "slug": "profile",
+   "name": "Perfilador de usuario",
+   "domain": "B",
+   "kind": "reglas",
+   "stage": 2
+  },
+  {
+   "id": "AG-016",
+   "slug": "onboarding_checklist",
+   "name": "Generador de checklist documental",
+   "domain": "B",
+   "kind": "reglas",
+   "stage": 2
+  },
+  {
+   "id": "AG-017",
+   "slug": "intake",
+   "name": "Receptor de documentos",
+   "domain": "C",
+   "kind": "determinista",
+   "stage": 3
+  },
+  {
+   "id": "AG-018",
+   "slug": "doc_classifier",
+   "name": "Clasificador documental",
+   "domain": "C",
+   "kind": "reglas",
+   "stage": 3
+  },
+  {
+   "id": "AG-019",
+   "slug": "pii_redactor",
+   "name": "Redactor de datos sensibles",
+   "domain": "C",
+   "kind": "reglas",
+   "stage": 3
+  },
+  {
+   "id": "AG-020",
+   "slug": "ocr_engine",
+   "name": "Extractor OCR",
+   "domain": "C",
+   "kind": "determinista",
+   "stage": 4
+  },
+  {
+   "id": "AG-021",
+   "slug": "layout",
+   "name": "Analizador de estructura",
+   "domain": "C",
+   "kind": "determinista",
+   "stage": 4
+  },
+  {
+   "id": "AG-022",
+   "slug": "ocr_quality",
+   "name": "Evaluador de calidad OCR",
+   "domain": "C",
+   "kind": "reglas",
+   "stage": 4
+  },
+  {
+   "id": "AG-023",
+   "slug": "invoice_semantic",
+   "name": "Validador semántico de factura",
+   "domain": "C",
+   "kind": "reglas",
+   "stage": 5
+  },
+  {
+   "id": "AG-024",
+   "slug": "packing",
+   "name": "Conciliador packing list vs factura",
+   "domain": "C",
+   "kind": "reglas",
+   "stage": 5
+  },
+  {
+   "id": "AG-025",
+   "slug": "bl",
+   "name": "Validador BL/AWB",
+   "domain": "C",
+   "kind": "reglas",
+   "stage": 5
+  },
+  {
+   "id": "AG-026",
+   "slug": "hs_code",
+   "name": "Clasificador arancelario",
+   "domain": "C",
+   "kind": "reglas",
+   "stage": 5
+  },
+  {
+   "id": "AG-027",
+   "slug": "origin_cert",
+   "name": "Validador de certificado de origen",
+   "domain": "C",
+   "kind": "reglas",
+   "stage": 5
+  },
+  {
+   "id": "AG-028",
+   "slug": "doc_consistency",
+   "name": "Verificador de consistencia cruzada",
+   "domain": "C",
+   "kind": "reglas",
+   "stage": 5
+  },
+  {
+   "id": "AG-029",
+   "slug": "supplier_registry",
+   "name": "Registro de proveedor",
+   "domain": "D",
+   "kind": "determinista",
+   "stage": 7
+  },
+  {
+   "id": "AG-030",
+   "slug": "supplier_verification",
+   "name": "Verificador de proveedor",
+   "domain": "D",
+   "kind": "reglas",
+   "stage": 7
+  },
+  {
+   "id": "AG-031",
+   "slug": "counterparty_history",
+   "name": "Historial comercial de contraparte",
+   "domain": "D",
+   "kind": "determinista",
+   "stage": 7
+  },
+  {
+   "id": "AG-032",
+   "slug": "price_benchmark",
+   "name": "Comparador de precios de referencia",
+   "domain": "D",
+   "kind": "cuantitativo",
+   "stage": 6
+  },
+  {
+   "id": "AG-033",
+   "slug": "moq",
+   "name": "Analizador de condiciones comerciales",
+   "domain": "D",
+   "kind": "reglas",
+   "stage": 7
+  },
+  {
+   "id": "AG-034",
+   "slug": "incoterm",
+   "name": "Intérprete de Incoterm",
+   "domain": "D",
+   "kind": "reglas",
+   "stage": 6
+  },
+  {
+   "id": "AG-035",
+   "slug": "match_engine",
+   "name": "Motor de coincidencias",
+   "domain": "D",
+   "kind": "cuantitativo",
+   "stage": 22
+  },
+  {
+   "id": "AG-036",
+   "slug": "listing_moderation",
+   "name": "Moderador de publicaciones",
+   "domain": "D",
+   "kind": "reglas",
+   "stage": 22
+  },
+  {
+   "id": "AG-037",
+   "slug": "fraud_signals",
+   "name": "Detector de señales de fraude comercial",
+   "domain": "D",
+   "kind": "reglas",
+   "stage": 7
+  },
+  {
+   "id": "AG-038",
+   "slug": "sourcing",
+   "name": "Asistente de sourcing",
+   "domain": "D",
+   "kind": "reglas",
+   "stage": 22
+  },
+  {
+   "id": "AG-039",
+   "slug": "route_planner",
+   "name": "Planificador de ruta",
+   "domain": "E",
+   "kind": "determinista",
+   "stage": 10
+  },
+  {
+   "id": "AG-040",
+   "slug": "port_congestion",
+   "name": "Monitor de congestión portuaria",
+   "domain": "E",
+   "kind": "reglas",
+   "stage": 10
+  },
+  {
+   "id": "AG-041",
+   "slug": "transit_time",
+   "name": "Estimador de tiempo de tránsito",
+   "domain": "E",
+   "kind": "cuantitativo",
+   "stage": 10
+  },
+  {
+   "id": "AG-042",
+   "slug": "transport_mode",
+   "name": "Comparador de modo de transporte",
+   "domain": "E",
+   "kind": "cuantitativo",
+   "stage": 10
+  },
+  {
+   "id": "AG-043",
+   "slug": "customs_broker",
+   "name": "Coordinador con agente aduanal",
+   "domain": "E",
+   "kind": "reglas",
+   "stage": 10
+  },
+  {
+   "id": "AG-044",
+   "slug": "nom_permits",
+   "name": "Verificador de permisos y NOM",
+   "domain": "E",
+   "kind": "reglas",
+   "stage": 10
+  },
+  {
+   "id": "AG-045",
+   "slug": "tariff",
+   "name": "Calculadora de arancel (IGI)",
+   "domain": "E",
+   "kind": "determinista",
+   "stage": 11
+  },
+  {
+   "id": "AG-046",
+   "slug": "vat_dta",
+   "name": "Calculadora IVA/DTA/PRV",
+   "domain": "E",
+   "kind": "determinista",
+   "stage": 11
+  },
+  {
+   "id": "AG-047",
+   "slug": "freight_cost",
+   "name": "Estimador de flete y seguro",
+   "domain": "E",
+   "kind": "cuantitativo",
+   "stage": 11
+  },
+  {
+   "id": "AG-048",
+   "slug": "landed_cost",
+   "name": "Calculadora de costo puesto en destino",
+   "domain": "E",
+   "kind": "determinista",
+   "stage": 11
+  },
+  {
+   "id": "AG-049",
+   "slug": "storage",
+   "name": "Estimador de almacenaje y demoras",
+   "domain": "E",
+   "kind": "cuantitativo",
+   "stage": 11
+  },
+  {
+   "id": "AG-050",
+   "slug": "last_mile",
+   "name": "Planificador de última milla",
+   "domain": "E",
+   "kind": "determinista",
+   "stage": 10
+  },
+  {
+   "id": "AG-051",
+   "slug": "country_origin",
+   "name": "Analizador de país de origen",
+   "domain": "F",
+   "kind": "reglas",
+   "stage": 8
+  },
+  {
+   "id": "AG-052",
+   "slug": "country_dest",
+   "name": "Analizador de país de destino",
+   "domain": "F",
+   "kind": "reglas",
+   "stage": 8
+  },
+  {
+   "id": "AG-053",
+   "slug": "supply_concentration",
+   "name": "Analizador de concentración por país",
+   "domain": "F",
+   "kind": "cuantitativo",
+   "stage": 8
+  },
+  {
+   "id": "AG-054",
+   "slug": "trade_agreements",
+   "name": "Monitor de acuerdos comerciales",
+   "domain": "F",
+   "kind": "reglas",
+   "stage": 9
+  },
+  {
+   "id": "AG-055",
+   "slug": "antidumping",
+   "name": "Monitor de cuotas compensatorias",
+   "domain": "F",
+   "kind": "reglas",
+   "stage": 9
+  },
+  {
+   "id": "AG-056",
+   "slug": "export_controls",
+   "name": "Monitor de controles de exportación",
+   "domain": "F",
+   "kind": "reglas",
+   "stage": 9
+  },
+  {
+   "id": "AG-057",
+   "slug": "political_risk",
+   "name": "Analista de riesgo político e institucional",
+   "domain": "F",
+   "kind": "reglas",
+   "stage": 9
+  },
+  {
+   "id": "AG-058",
+   "slug": "macro",
+   "name": "Monitor macro (tasas e inflación)",
+   "domain": "F",
+   "kind": "determinista",
+   "stage": 9
+  },
+  {
+   "id": "AG-059",
+   "slug": "capital_controls",
+   "name": "Monitor de controles de capital y pagos",
+   "domain": "F",
+   "kind": "reglas",
+   "stage": 9
+  },
+  {
+   "id": "AG-060",
+   "slug": "scenario_writer",
+   "name": "Redactor de escenarios geopolíticos",
+   "domain": "F",
+   "kind": "llm",
+   "stage": 9
+  },
+  {
+   "id": "AG-061",
+   "slug": "currency_id",
+   "name": "Identificador de moneda de factura y liquidación",
+   "domain": "G",
+   "kind": "reglas",
+   "stage": 6
+  },
+  {
+   "id": "AG-062",
+   "slug": "due_date",
+   "name": "Extractor de importe y vencimiento",
+   "domain": "G",
+   "kind": "reglas",
+   "stage": 6
+  },
+  {
+   "id": "AG-063",
+   "slug": "market_data",
+   "name": "Recolector de datos de mercado",
+   "domain": "G",
+   "kind": "determinista",
+   "stage": 12
+  },
+  {
+   "id": "AG-064",
+   "slug": "exposure_builder",
+   "name": "Constructor de exposición cambiaria",
+   "domain": "G",
+   "kind": "determinista",
+   "stage": 12
+  },
+  {
+   "id": "AG-065",
+   "slug": "netting",
+   "name": "Neteador de exposiciones",
+   "domain": "G",
+   "kind": "determinista",
+   "stage": 12
+  },
+  {
+   "id": "AG-066",
+   "slug": "vol_estimator",
+   "name": "Estimador de volatilidad",
+   "domain": "G",
+   "kind": "cuantitativo",
+   "stage": 13
+  },
+  {
+   "id": "AG-067",
+   "slug": "corr_estimator",
+   "name": "Estimador de correlación",
+   "domain": "G",
+   "kind": "cuantitativo",
+   "stage": 13
+  },
+  {
+   "id": "AG-068",
+   "slug": "fx_scenarios",
+   "name": "Generador de escenarios FX",
+   "domain": "G",
+   "kind": "cuantitativo",
+   "stage": 13
+  },
+  {
+   "id": "AG-069",
+   "slug": "liquidity",
+   "name": "Analista de liquidez de tesorería",
+   "domain": "G",
+   "kind": "cuantitativo",
+   "stage": 16
+  },
+  {
+   "id": "AG-070",
+   "slug": "forward_pricer",
+   "name": "Valuador forward indicativo",
+   "domain": "G",
+   "kind": "cuantitativo",
+   "stage": 17
+  },
+  {
+   "id": "AG-071",
+   "slug": "option_pricer",
+   "name": "Valuador de opciones indicativo",
+   "domain": "G",
+   "kind": "cuantitativo",
+   "stage": 17
+  },
+  {
+   "id": "AG-072",
+   "slug": "hedge_comparator",
+   "name": "Comparador de alternativas de cobertura",
+   "domain": "G",
+   "kind": "cuantitativo",
+   "stage": 17
+  },
+  {
+   "id": "AG-073",
+   "slug": "hedge_ratio",
+   "name": "Optimizador de razón de cobertura",
+   "domain": "G",
+   "kind": "cuantitativo",
+   "stage": 17
+  },
+  {
+   "id": "AG-074",
+   "slug": "fx_quote_request",
+   "name": "Gestor de solicitud de cotización FX",
+   "domain": "G",
+   "kind": "reglas",
+   "stage": 18
+  },
+  {
+   "id": "AG-075",
+   "slug": "exposure_def",
+   "name": "Definidor de exposición actuarial",
+   "domain": "H",
+   "kind": "reglas",
+   "stage": 14
+  },
+  {
+   "id": "AG-076",
+   "slug": "claims_data",
+   "name": "Curador de datos de siniestros",
+   "domain": "H",
+   "kind": "reglas",
+   "stage": 14
+  },
+  {
+   "id": "AG-077",
+   "slug": "frequency",
+   "name": "Modelador de frecuencia",
+   "domain": "H",
+   "kind": "cuantitativo",
+   "stage": 14
+  },
+  {
+   "id": "AG-078",
+   "slug": "severity",
+   "name": "Modelador de severidad",
+   "domain": "H",
+   "kind": "cuantitativo",
+   "stage": 14
+  },
+  {
+   "id": "AG-079",
+   "slug": "credibility",
+   "name": "Evaluador de credibilidad",
+   "domain": "H",
+   "kind": "cuantitativo",
+   "stage": 14
+  },
+  {
+   "id": "AG-080",
+   "slug": "monte_carlo",
+   "name": "Motor Monte Carlo",
+   "domain": "H",
+   "kind": "cuantitativo",
+   "stage": 15
+  },
+  {
+   "id": "AG-081",
+   "slug": "var_es",
+   "name": "Calculador VaR / Expected Shortfall",
+   "domain": "H",
+   "kind": "cuantitativo",
+   "stage": 15
+  },
+  {
+   "id": "AG-082",
+   "slug": "stress",
+   "name": "Motor de stress testing",
+   "domain": "H",
+   "kind": "cuantitativo",
+   "stage": 15
+  },
+  {
+   "id": "AG-083",
+   "slug": "concentration",
+   "name": "Analizador de concentración",
+   "domain": "H",
+   "kind": "cuantitativo",
+   "stage": 16
+  },
+  {
+   "id": "AG-084",
+   "slug": "tail_dependence",
+   "name": "Analizador de dependencia de cola",
+   "domain": "H",
+   "kind": "cuantitativo",
+   "stage": 16
+  },
+  {
+   "id": "AG-085",
+   "slug": "counterparty_quant",
+   "name": "Cuantificador de riesgo de contraparte",
+   "domain": "H",
+   "kind": "cuantitativo",
+   "stage": 16
+  },
+  {
+   "id": "AG-086",
+   "slug": "capital",
+   "name": "Calculador de capital económico indicativo",
+   "domain": "H",
+   "kind": "cuantitativo",
+   "stage": 19
+  },
+  {
+   "id": "AG-087",
+   "slug": "reserve_lab",
+   "name": "Simulador de reservas",
+   "domain": "H",
+   "kind": "cuantitativo",
+   "stage": 19
+  },
+  {
+   "id": "AG-088",
+   "slug": "backtest",
+   "name": "Backtesting y riesgo de modelo",
+   "domain": "H",
+   "kind": "cuantitativo",
+   "stage": 19
+  },
+  {
+   "id": "AG-089",
+   "slug": "cargo_intake",
+   "name": "Captura de solicitud de seguro de carga",
+   "domain": "I",
+   "kind": "reglas",
+   "stage": 18
+  },
+  {
+   "id": "AG-090",
+   "slug": "coverage_mapper",
+   "name": "Mapeador de coberturas y exclusiones",
+   "domain": "I",
+   "kind": "reglas",
+   "stage": 18
+  },
+  {
+   "id": "AG-091",
+   "slug": "insurer_router",
+   "name": "Enrutador a aseguradora autorizada",
+   "domain": "I",
+   "kind": "reglas",
+   "stage": 18
+  },
+  {
+   "id": "AG-092",
+   "slug": "insurance_quote_tracker",
+   "name": "Seguimiento de cotización de seguro",
+   "domain": "I",
+   "kind": "determinista",
+   "stage": 18
+  },
+  {
+   "id": "AG-093",
+   "slug": "policy_verifier",
+   "name": "Verificador de póliza emitida",
+   "domain": "I",
+   "kind": "reglas",
+   "stage": 18
+  },
+  {
+   "id": "AG-094",
+   "slug": "claims_intake",
+   "name": "Receptor de avisos de siniestro",
+   "domain": "I",
+   "kind": "reglas",
+   "stage": 18
+  },
+  {
+   "id": "AG-095",
+   "slug": "claims_docs",
+   "name": "Integrador de documentación de siniestro",
+   "domain": "I",
+   "kind": "reglas",
+   "stage": 18
+  },
+  {
+   "id": "AG-096",
+   "slug": "product_separation",
+   "name": "Guardián de separación seguro/FX",
+   "domain": "I",
+   "kind": "reglas",
+   "stage": 18
+  },
+  {
+   "id": "AG-097",
+   "slug": "demand",
+   "name": "Analista de demanda y tendencias",
+   "domain": "J",
+   "kind": "cuantitativo",
+   "stage": 22
+  },
+  {
+   "id": "AG-098",
+   "slug": "audience",
+   "name": "Segmentador de audiencias",
+   "domain": "J",
+   "kind": "reglas",
+   "stage": 22
+  },
+  {
+   "id": "AG-099",
+   "slug": "content",
+   "name": "Generador de borradores de contenido",
+   "domain": "J",
+   "kind": "llm",
+   "stage": 22
+  },
+  {
+   "id": "AG-100",
+   "slug": "affiliate_terms",
+   "name": "Verificador de términos de afiliación",
+   "domain": "J",
+   "kind": "reglas",
+   "stage": 22
+  },
+  {
+   "id": "AG-101",
+   "slug": "shopify_connector",
+   "name": "Conector Shopify (OAuth)",
+   "domain": "J",
+   "kind": "determinista",
+   "stage": 22
+  },
+  {
+   "id": "AG-102",
+   "slug": "csv_import",
+   "name": "Importador CSV de catálogo",
+   "domain": "J",
+   "kind": "determinista",
+   "stage": 22
+  },
+  {
+   "id": "AG-103",
+   "slug": "campaign",
+   "name": "Planificador de campañas",
+   "domain": "J",
+   "kind": "reglas",
+   "stage": 22
+  },
+  {
+   "id": "AG-104",
+   "slug": "margin_calc",
+   "name": "Calculadora de margen",
+   "domain": "J",
+   "kind": "determinista",
+   "stage": 22
+  },
+  {
+   "id": "AG-105",
+   "slug": "social_metrics",
+   "name": "Medidor de métricas de interacción",
+   "domain": "J",
+   "kind": "determinista",
+   "stage": 22
+  },
+  {
+   "id": "AG-106",
+   "slug": "claims_checker",
+   "name": "Verificador de afirmaciones publicitarias",
+   "domain": "J",
+   "kind": "reglas",
+   "stage": 22
+  },
+  {
+   "id": "AG-107",
+   "slug": "diagnosis",
+   "name": "Diagnóstico de madurez digital",
+   "domain": "K",
+   "kind": "reglas",
+   "stage": 22
+  },
+  {
+   "id": "AG-108",
+   "slug": "scoping",
+   "name": "Definidor de alcance y entregables",
+   "domain": "K",
+   "kind": "reglas",
+   "stage": 22
+  },
+  {
+   "id": "AG-109",
+   "slug": "estimator",
+   "name": "Estimador de tiempos y esfuerzo",
+   "domain": "K",
+   "kind": "cuantitativo",
+   "stage": 22
+  },
+  {
+   "id": "AG-110",
+   "slug": "pricing_tiers",
+   "name": "Clasificador gratuito / de pago",
+   "domain": "K",
+   "kind": "reglas",
+   "stage": 22
+  },
+  {
+   "id": "AG-111",
+   "slug": "solution_architect",
+   "name": "Arquitecto de software dinámico",
+   "domain": "K",
+   "kind": "reglas",
+   "stage": 22
+  },
+  {
+   "id": "AG-112",
+   "slug": "agent_designer",
+   "name": "Diseñador de agentes especializados",
+   "domain": "K",
+   "kind": "reglas",
+   "stage": 22
+  },
+  {
+   "id": "AG-113",
+   "slug": "integration_planner",
+   "name": "Planificador de integraciones",
+   "domain": "K",
+   "kind": "reglas",
+   "stage": 22
+  },
+  {
+   "id": "AG-114",
+   "slug": "proposal",
+   "name": "Redactor de propuesta",
+   "domain": "K",
+   "kind": "llm",
+   "stage": 22
+  },
+  {
+   "id": "AG-115",
+   "slug": "sanctions_screen",
+   "name": "Filtro de listas de sanciones",
+   "domain": "L",
+   "kind": "reglas",
+   "stage": 7
+  },
+  {
+   "id": "AG-116",
+   "slug": "pep",
+   "name": "Filtro de personas políticamente expuestas",
+   "domain": "L",
+   "kind": "reglas",
+   "stage": 7
+  },
+  {
+   "id": "AG-117",
+   "slug": "aml_patterns",
+   "name": "Monitor de patrones AML",
+   "domain": "L",
+   "kind": "reglas",
+   "stage": 20
+  },
+  {
+   "id": "AG-118",
+   "slug": "client_risk",
+   "name": "Calificador de riesgo de cliente",
+   "domain": "L",
+   "kind": "reglas",
+   "stage": 20
+  },
+  {
+   "id": "AG-119",
+   "slug": "regulatory_boundary",
+   "name": "Guardián de perímetro regulatorio",
+   "domain": "L",
+   "kind": "reglas",
+   "stage": 20
+  },
+  {
+   "id": "AG-120",
+   "slug": "disclosures",
+   "name": "Verificador de avisos y descargos",
+   "domain": "L",
+   "kind": "reglas",
+   "stage": 20
+  },
+  {
+   "id": "AG-121",
+   "slug": "approvals",
+   "name": "Gestor de aprobaciones humanas",
+   "domain": "L",
+   "kind": "humano_en_ciclo",
+   "stage": 20
+  },
+  {
+   "id": "AG-122",
+   "slug": "disputes",
+   "name": "Gestor de reportes y disputas",
+   "domain": "L",
+   "kind": "reglas",
+   "stage": 20
+  },
+  {
+   "id": "AG-123",
+   "slug": "reconciliation",
+   "name": "Conciliador de operaciones",
+   "domain": "M",
+   "kind": "determinista",
+   "stage": 21
+  },
+  {
+   "id": "AG-124",
+   "slug": "audit_log",
+   "name": "Registrador de auditoría",
+   "domain": "M",
+   "kind": "determinista",
+   "stage": 21
+  },
+  {
+   "id": "AG-125",
+   "slug": "evidence_vault",
+   "name": "Custodio de evidencias",
+   "domain": "M",
+   "kind": "determinista",
+   "stage": 21
+  },
+  {
+   "id": "AG-126",
+   "slug": "report",
+   "name": "Generador de reporte",
+   "domain": "M",
+   "kind": "determinista",
+   "stage": 21
+  },
+  {
+   "id": "AG-127",
+   "slug": "security_monitor",
+   "name": "Monitor de ciberseguridad",
+   "domain": "M",
+   "kind": "reglas",
+   "stage": 21
+  },
+  {
+   "id": "AG-128",
+   "slug": "access_review",
+   "name": "Revisor de accesos y RLS",
+   "domain": "M",
+   "kind": "reglas",
+   "stage": 21
+  },
+  {
+   "id": "AG-129",
+   "slug": "data_retention",
+   "name": "Gestor de retención de datos",
+   "domain": "M",
+   "kind": "reglas",
+   "stage": 21
+  },
+  {
+   "id": "AG-130",
+   "slug": "model_registry",
+   "name": "Registro de versiones de modelos y prompts",
+   "domain": "M",
+   "kind": "determinista",
+   "stage": 21
+  },
+  {
+   "id": "AG-131",
+   "slug": "quote_graph",
+   "name": "Constructor de gráfica de cotizaciones",
+   "domain": "N",
+   "kind": "determinista",
+   "stage": 12
+  },
+  {
+   "id": "AG-132",
+   "slug": "cohomology",
+   "name": "Calculador de obstrucción H¹",
+   "domain": "N",
+   "kind": "cuantitativo",
+   "stage": 13
+  },
+  {
+   "id": "AG-133",
+   "slug": "global_section",
+   "name": "Pegador de sección global de tipos",
+   "domain": "N",
+   "kind": "cuantitativo",
+   "stage": 13
+  },
+  {
+   "id": "AG-134",
+   "slug": "local_cov",
+   "name": "Estimador de covarianzas por corredor",
+   "domain": "N",
+   "kind": "cuantitativo",
+   "stage": 13
+  },
+  {
+   "id": "AG-135",
+   "slug": "descent",
+   "name": "Verificador de condición de pegado",
+   "domain": "N",
+   "kind": "cuantitativo",
+   "stage": 13
+  },
+  {
+   "id": "AG-136",
+   "slug": "psd_projector",
+   "name": "Proyector semidefinido positivo",
+   "domain": "N",
+   "kind": "cuantitativo",
+   "stage": 13
+  },
+  {
+   "id": "AG-137",
+   "slug": "coherence_report",
+   "name": "Reportero de coherencia estructural",
+   "domain": "N",
+   "kind": "reglas",
+   "stage": 16
+  }
+ ],
+ "edges": [
+  {
+   "from": "AG-001",
+   "to": "AG-002",
+   "type": "control"
+  },
+  {
+   "from": "AG-002",
+   "to": "AG-003",
+   "type": "datos"
+  },
+  {
+   "from": "AG-001",
+   "to": "AG-004",
+   "type": "control"
+  },
+  {
+   "from": "AG-001",
+   "to": "AG-005",
+   "type": "control"
+  },
+  {
+   "from": "AG-003",
+   "to": "AG-006",
+   "type": "datos"
+  },
+  {
+   "from": "AG-001",
+   "to": "AG-007",
+   "type": "control"
+  },
+  {
+   "from": "AG-121",
+   "to": "AG-007",
+   "type": "datos"
+  },
+  {
+   "from": "AG-130",
+   "to": "AG-008",
+   "type": "datos"
+  },
+  {
+   "from": "AG-007",
+   "to": "AG-008",
+   "type": "aprobacion"
+  },
+  {
+   "from": "AG-016",
+   "to": "AG-009",
+   "type": "datos"
+  },
+  {
+   "from": "AG-014",
+   "to": "AG-009",
+   "type": "datos"
+  },
+  {
+   "from": "AG-016",
+   "to": "AG-010",
+   "type": "datos"
+  },
+  {
+   "from": "AG-014",
+   "to": "AG-010",
+   "type": "datos"
+  },
+  {
+   "from": "AG-010",
+   "to": "AG-011",
+   "type": "datos"
+  },
+  {
+   "from": "AG-009",
+   "to": "AG-012",
+   "type": "datos"
+  },
+  {
+   "from": "AG-010",
+   "to": "AG-013",
+   "type": "datos"
+  },
+  {
+   "from": "AG-009",
+   "to": "AG-013",
+   "type": "datos"
+  },
+  {
+   "from": "AG-001",
+   "to": "AG-014",
+   "type": "control"
+  },
+  {
+   "from": "AG-014",
+   "to": "AG-015",
+   "type": "datos"
+  },
+  {
+   "from": "AG-015",
+   "to": "AG-016",
+   "type": "datos"
+  },
+  {
+   "from": "AG-002",
+   "to": "AG-016",
+   "type": "datos"
+  },
+  {
+   "from": "AG-016",
+   "to": "AG-017",
+   "type": "datos"
+  },
+  {
+   "from": "AG-017",
+   "to": "AG-018",
+   "type": "datos"
+  },
+  {
+   "from": "AG-018",
+   "to": "AG-019",
+   "type": "datos"
+  },
+  {
+   "from": "AG-018",
+   "to": "AG-020",
+   "type": "datos"
+  },
+  {
+   "from": "AG-020",
+   "to": "AG-021",
+   "type": "datos"
+  },
+  {
+   "from": "AG-020",
+   "to": "AG-022",
+   "type": "validacion"
+  },
+  {
+   "from": "AG-021",
+   "to": "AG-023",
+   "type": "datos"
+  },
+  {
+   "from": "AG-022",
+   "to": "AG-023",
+   "type": "validacion"
+  },
+  {
+   "from": "AG-021",
+   "to": "AG-024",
+   "type": "datos"
+  },
+  {
+   "from": "AG-020",
+   "to": "AG-025",
+   "type": "datos"
+  },
+  {
+   "from": "AG-023",
+   "to": "AG-026",
+   "type": "datos"
+  },
+  {
+   "from": "AG-020",
+   "to": "AG-027",
+   "type": "datos"
+  },
+  {
+   "from": "AG-023",
+   "to": "AG-028",
+   "type": "validacion"
+  },
+  {
+   "from": "AG-024",
+   "to": "AG-028",
+   "type": "validacion"
+  },
+  {
+   "from": "AG-025",
+   "to": "AG-028",
+   "type": "validacion"
+  },
+  {
+   "from": "AG-027",
+   "to": "AG-028",
+   "type": "validacion"
+  },
+  {
+   "from": "AG-028",
+   "to": "AG-029",
+   "type": "datos"
+  },
+  {
+   "from": "AG-029",
+   "to": "AG-030",
+   "type": "datos"
+  },
+  {
+   "from": "AG-115",
+   "to": "AG-030",
+   "type": "validacion"
+  },
+  {
+   "from": "AG-029",
+   "to": "AG-031",
+   "type": "datos"
+  },
+  {
+   "from": "AG-023",
+   "to": "AG-032",
+   "type": "datos"
+  },
+  {
+   "from": "AG-023",
+   "to": "AG-033",
+   "type": "datos"
+  },
+  {
+   "from": "AG-023",
+   "to": "AG-034",
+   "type": "datos"
+  },
+  {
+   "from": "AG-030",
+   "to": "AG-035",
+   "type": "datos"
+  },
+  {
+   "from": "AG-097",
+   "to": "AG-035",
+   "type": "datos"
+  },
+  {
+   "from": "AG-106",
+   "to": "AG-036",
+   "type": "datos"
+  },
+  {
+   "from": "AG-029",
+   "to": "AG-037",
+   "type": "datos"
+  },
+  {
+   "from": "AG-033",
+   "to": "AG-037",
+   "type": "datos"
+  },
+  {
+   "from": "AG-035",
+   "to": "AG-038",
+   "type": "datos"
+  },
+  {
+   "from": "AG-025",
+   "to": "AG-039",
+   "type": "datos"
+  },
+  {
+   "from": "AG-034",
+   "to": "AG-039",
+   "type": "datos"
+  },
+  {
+   "from": "AG-039",
+   "to": "AG-040",
+   "type": "datos"
+  },
+  {
+   "from": "AG-039",
+   "to": "AG-041",
+   "type": "datos"
+  },
+  {
+   "from": "AG-040",
+   "to": "AG-041",
+   "type": "datos"
+  },
+  {
+   "from": "AG-039",
+   "to": "AG-042",
+   "type": "datos"
+  },
+  {
+   "from": "AG-026",
+   "to": "AG-043",
+   "type": "datos"
+  },
+  {
+   "from": "AG-028",
+   "to": "AG-043",
+   "type": "datos"
+  },
+  {
+   "from": "AG-026",
+   "to": "AG-044",
+   "type": "datos"
+  },
+  {
+   "from": "AG-026",
+   "to": "AG-045",
+   "type": "datos"
+  },
+  {
+   "from": "AG-054",
+   "to": "AG-045",
+   "type": "dependencia"
+  },
+  {
+   "from": "AG-045",
+   "to": "AG-046",
+   "type": "datos"
+  },
+  {
+   "from": "AG-042",
+   "to": "AG-047",
+   "type": "datos"
+  },
+  {
+   "from": "AG-034",
+   "to": "AG-047",
+   "type": "datos"
+  },
+  {
+   "from": "AG-047",
+   "to": "AG-048",
+   "type": "datos"
+  },
+  {
+   "from": "AG-046",
+   "to": "AG-048",
+   "type": "datos"
+  },
+  {
+   "from": "AG-049",
+   "to": "AG-048",
+   "type": "dependencia"
+  },
+  {
+   "from": "AG-041",
+   "to": "AG-049",
+   "type": "datos"
+  },
+  {
+   "from": "AG-039",
+   "to": "AG-050",
+   "type": "datos"
+  },
+  {
+   "from": "AG-029",
+   "to": "AG-051",
+   "type": "datos"
+  },
+  {
+   "from": "AG-001",
+   "to": "AG-052",
+   "type": "control"
+  },
+  {
+   "from": "AG-031",
+   "to": "AG-053",
+   "type": "datos"
+  },
+  {
+   "from": "AG-051",
+   "to": "AG-054",
+   "type": "datos"
+  },
+  {
+   "from": "AG-026",
+   "to": "AG-054",
+   "type": "datos"
+  },
+  {
+   "from": "AG-026",
+   "to": "AG-055",
+   "type": "datos"
+  },
+  {
+   "from": "AG-051",
+   "to": "AG-055",
+   "type": "datos"
+  },
+  {
+   "from": "AG-026",
+   "to": "AG-056",
+   "type": "datos"
+  },
+  {
+   "from": "AG-051",
+   "to": "AG-057",
+   "type": "datos"
+  },
+  {
+   "from": "AG-052",
+   "to": "AG-057",
+   "type": "datos"
+  },
+  {
+   "from": "AG-051",
+   "to": "AG-058",
+   "type": "datos"
+  },
+  {
+   "from": "AG-052",
+   "to": "AG-058",
+   "type": "datos"
+  },
+  {
+   "from": "AG-051",
+   "to": "AG-059",
+   "type": "datos"
+  },
+  {
+   "from": "AG-057",
+   "to": "AG-060",
+   "type": "datos"
+  },
+  {
+   "from": "AG-055",
+   "to": "AG-060",
+   "type": "datos"
+  },
+  {
+   "from": "AG-106",
+   "to": "AG-060",
+   "type": "validacion"
+  },
+  {
+   "from": "AG-023",
+   "to": "AG-061",
+   "type": "datos"
+  },
+  {
+   "from": "AG-023",
+   "to": "AG-062",
+   "type": "datos"
+  },
+  {
+   "from": "AG-061",
+   "to": "AG-063",
+   "type": "datos"
+  },
+  {
+   "from": "AG-062",
+   "to": "AG-064",
+   "type": "datos"
+  },
+  {
+   "from": "AG-063",
+   "to": "AG-064",
+   "type": "datos"
+  },
+  {
+   "from": "AG-064",
+   "to": "AG-065",
+   "type": "datos"
+  },
+  {
+   "from": "AG-063",
+   "to": "AG-066",
+   "type": "datos"
+  },
+  {
+   "from": "AG-063",
+   "to": "AG-067",
+   "type": "datos"
+  },
+  {
+   "from": "AG-066",
+   "to": "AG-068",
+   "type": "datos"
+  },
+  {
+   "from": "AG-135",
+   "to": "AG-068",
+   "type": "datos"
+  },
+  {
+   "from": "AG-068",
+   "to": "AG-069",
+   "type": "datos"
+  },
+  {
+   "from": "AG-062",
+   "to": "AG-069",
+   "type": "datos"
+  },
+  {
+   "from": "AG-063",
+   "to": "AG-070",
+   "type": "datos"
+  },
+  {
+   "from": "AG-058",
+   "to": "AG-070",
+   "type": "datos"
+  },
+  {
+   "from": "AG-070",
+   "to": "AG-071",
+   "type": "datos"
+  },
+  {
+   "from": "AG-066",
+   "to": "AG-071",
+   "type": "datos"
+  },
+  {
+   "from": "AG-071",
+   "to": "AG-072",
+   "type": "datos"
+  },
+  {
+   "from": "AG-081",
+   "to": "AG-072",
+   "type": "datos"
+  },
+  {
+   "from": "AG-072",
+   "to": "AG-073",
+   "type": "datos"
+  },
+  {
+   "from": "AG-073",
+   "to": "AG-074",
+   "type": "datos"
+  },
+  {
+   "from": "AG-121",
+   "to": "AG-074",
+   "type": "aprobacion"
+  },
+  {
+   "from": "AG-119",
+   "to": "AG-074",
+   "type": "validacion"
+  },
+  {
+   "from": "AG-048",
+   "to": "AG-075",
+   "type": "datos"
+  },
+  {
+   "from": "AG-075",
+   "to": "AG-076",
+   "type": "datos"
+  },
+  {
+   "from": "AG-076",
+   "to": "AG-077",
+   "type": "datos"
+  },
+  {
+   "from": "AG-076",
+   "to": "AG-078",
+   "type": "datos"
+  },
+  {
+   "from": "AG-076",
+   "to": "AG-079",
+   "type": "validacion"
+  },
+  {
+   "from": "AG-068",
+   "to": "AG-080",
+   "type": "datos"
+  },
+  {
+   "from": "AG-077",
+   "to": "AG-080",
+   "type": "datos"
+  },
+  {
+   "from": "AG-078",
+   "to": "AG-080",
+   "type": "datos"
+  },
+  {
+   "from": "AG-080",
+   "to": "AG-081",
+   "type": "datos"
+  },
+  {
+   "from": "AG-064",
+   "to": "AG-082",
+   "type": "datos"
+  },
+  {
+   "from": "AG-064",
+   "to": "AG-083",
+   "type": "datos"
+  },
+  {
+   "from": "AG-053",
+   "to": "AG-083",
+   "type": "datos"
+  },
+  {
+   "from": "AG-068",
+   "to": "AG-084",
+   "type": "datos"
+  },
+  {
+   "from": "AG-067",
+   "to": "AG-084",
+   "type": "datos"
+  },
+  {
+   "from": "AG-033",
+   "to": "AG-085",
+   "type": "datos"
+  },
+  {
+   "from": "AG-030",
+   "to": "AG-085",
+   "type": "datos"
+  },
+  {
+   "from": "AG-081",
+   "to": "AG-086",
+   "type": "datos"
+  },
+  {
+   "from": "AG-079",
+   "to": "AG-086",
+   "type": "datos"
+  },
+  {
+   "from": "AG-086",
+   "to": "AG-087",
+   "type": "datos"
+  },
+  {
+   "from": "AG-119",
+   "to": "AG-087",
+   "type": "validacion"
+  },
+  {
+   "from": "AG-081",
+   "to": "AG-088",
+   "type": "datos"
+  },
+  {
+   "from": "AG-130",
+   "to": "AG-088",
+   "type": "evidencia"
+  },
+  {
+   "from": "AG-048",
+   "to": "AG-089",
+   "type": "datos"
+  },
+  {
+   "from": "AG-039",
+   "to": "AG-089",
+   "type": "datos"
+  },
+  {
+   "from": "AG-089",
+   "to": "AG-090",
+   "type": "datos"
+  },
+  {
+   "from": "AG-089",
+   "to": "AG-091",
+   "type": "datos"
+  },
+  {
+   "from": "AG-121",
+   "to": "AG-091",
+   "type": "aprobacion"
+  },
+  {
+   "from": "AG-119",
+   "to": "AG-091",
+   "type": "validacion"
+  },
+  {
+   "from": "AG-091",
+   "to": "AG-092",
+   "type": "datos"
+  },
+  {
+   "from": "AG-092",
+   "to": "AG-093",
+   "type": "datos"
+  },
+  {
+   "from": "AG-093",
+   "to": "AG-094",
+   "type": "datos"
+  },
+  {
+   "from": "AG-094",
+   "to": "AG-095",
+   "type": "datos"
+  },
+  {
+   "from": "AG-089",
+   "to": "AG-096",
+   "type": "validacion"
+  },
+  {
+   "from": "AG-074",
+   "to": "AG-096",
+   "type": "validacion"
+  },
+  {
+   "from": "AG-048",
+   "to": "AG-097",
+   "type": "datos"
+  },
+  {
+   "from": "AG-097",
+   "to": "AG-098",
+   "type": "datos"
+  },
+  {
+   "from": "AG-014",
+   "to": "AG-098",
+   "type": "validacion"
+  },
+  {
+   "from": "AG-098",
+   "to": "AG-099",
+   "type": "datos"
+  },
+  {
+   "from": "AG-106",
+   "to": "AG-099",
+   "type": "validacion"
+  },
+  {
+   "from": "AG-103",
+   "to": "AG-100",
+   "type": "datos"
+  },
+  {
+   "from": "AG-014",
+   "to": "AG-101",
+   "type": "datos"
+  },
+  {
+   "from": "AG-101",
+   "to": "AG-102",
+   "type": "datos"
+  },
+  {
+   "from": "AG-098",
+   "to": "AG-103",
+   "type": "datos"
+  },
+  {
+   "from": "AG-104",
+   "to": "AG-103",
+   "type": "datos"
+  },
+  {
+   "from": "AG-048",
+   "to": "AG-104",
+   "type": "datos"
+  },
+  {
+   "from": "AG-101",
+   "to": "AG-105",
+   "type": "datos"
+  },
+  {
+   "from": "AG-001",
+   "to": "AG-106",
+   "type": "control"
+  },
+  {
+   "from": "AG-015",
+   "to": "AG-107",
+   "type": "datos"
+  },
+  {
+   "from": "AG-107",
+   "to": "AG-108",
+   "type": "datos"
+  },
+  {
+   "from": "AG-108",
+   "to": "AG-109",
+   "type": "datos"
+  },
+  {
+   "from": "AG-108",
+   "to": "AG-110",
+   "type": "datos"
+  },
+  {
+   "from": "AG-108",
+   "to": "AG-111",
+   "type": "datos"
+  },
+  {
+   "from": "AG-111",
+   "to": "AG-112",
+   "type": "datos"
+  },
+  {
+   "from": "AG-130",
+   "to": "AG-112",
+   "type": "evidencia"
+  },
+  {
+   "from": "AG-111",
+   "to": "AG-113",
+   "type": "datos"
+  },
+  {
+   "from": "AG-109",
+   "to": "AG-114",
+   "type": "datos"
+  },
+  {
+   "from": "AG-110",
+   "to": "AG-114",
+   "type": "datos"
+  },
+  {
+   "from": "AG-106",
+   "to": "AG-114",
+   "type": "validacion"
+  },
+  {
+   "from": "AG-029",
+   "to": "AG-115",
+   "type": "datos"
+  },
+  {
+   "from": "AG-009",
+   "to": "AG-116",
+   "type": "datos"
+  },
+  {
+   "from": "AG-010",
+   "to": "AG-116",
+   "type": "datos"
+  },
+  {
+   "from": "AG-062",
+   "to": "AG-117",
+   "type": "datos"
+  },
+  {
+   "from": "AG-031",
+   "to": "AG-117",
+   "type": "datos"
+  },
+  {
+   "from": "AG-115",
+   "to": "AG-118",
+   "type": "datos"
+  },
+  {
+   "from": "AG-116",
+   "to": "AG-118",
+   "type": "datos"
+  },
+  {
+   "from": "AG-117",
+   "to": "AG-118",
+   "type": "datos"
+  },
+  {
+   "from": "AG-001",
+   "to": "AG-119",
+   "type": "control"
+  },
+  {
+   "from": "AG-119",
+   "to": "AG-120",
+   "type": "datos"
+  },
+  {
+   "from": "AG-118",
+   "to": "AG-121",
+   "type": "datos"
+  },
+  {
+   "from": "AG-072",
+   "to": "AG-121",
+   "type": "datos"
+  },
+  {
+   "from": "AG-120",
+   "to": "AG-121",
+   "type": "datos"
+  },
+  {
+   "from": "AG-036",
+   "to": "AG-122",
+   "type": "datos"
+  },
+  {
+   "from": "AG-048",
+   "to": "AG-123",
+   "type": "datos"
+  },
+  {
+   "from": "AG-062",
+   "to": "AG-123",
+   "type": "datos"
+  },
+  {
+   "from": "AG-001",
+   "to": "AG-124",
+   "type": "control"
+  },
+  {
+   "from": "AG-121",
+   "to": "AG-124",
+   "type": "evidencia"
+  },
+  {
+   "from": "AG-124",
+   "to": "AG-125",
+   "type": "datos"
+  },
+  {
+   "from": "AG-073",
+   "to": "AG-126",
+   "type": "datos"
+  },
+  {
+   "from": "AG-087",
+   "to": "AG-126",
+   "type": "datos"
+  },
+  {
+   "from": "AG-123",
+   "to": "AG-126",
+   "type": "datos"
+  },
+  {
+   "from": "AG-137",
+   "to": "AG-126",
+   "type": "datos"
+  },
+  {
+   "from": "AG-120",
+   "to": "AG-126",
+   "type": "validacion"
+  },
+  {
+   "from": "AG-124",
+   "to": "AG-127",
+   "type": "datos"
+  },
+  {
+   "from": "AG-124",
+   "to": "AG-128",
+   "type": "datos"
+  },
+  {
+   "from": "AG-014",
+   "to": "AG-129",
+   "type": "datos"
+  },
+  {
+   "from": "AG-001",
+   "to": "AG-130",
+   "type": "control"
+  },
+  {
+   "from": "AG-063",
+   "to": "AG-131",
+   "type": "datos"
+  },
+  {
+   "from": "AG-131",
+   "to": "AG-132",
+   "type": "datos"
+  },
+  {
+   "from": "AG-131",
+   "to": "AG-133",
+   "type": "datos"
+  },
+  {
+   "from": "AG-132",
+   "to": "AG-133",
+   "type": "validacion"
+  },
+  {
+   "from": "AG-066",
+   "to": "AG-134",
+   "type": "datos"
+  },
+  {
+   "from": "AG-067",
+   "to": "AG-134",
+   "type": "datos"
+  },
+  {
+   "from": "AG-134",
+   "to": "AG-135",
+   "type": "datos"
+  },
+  {
+   "from": "AG-135",
+   "to": "AG-136",
+   "type": "validacion"
+  },
+  {
+   "from": "AG-132",
+   "to": "AG-137",
+   "type": "datos"
+  },
+  {
+   "from": "AG-136",
+   "to": "AG-137",
+   "type": "datos"
+  },
+  {
+   "from": "AG-133",
+   "to": "AG-137",
+   "type": "datos"
+  }
+ ]
+}

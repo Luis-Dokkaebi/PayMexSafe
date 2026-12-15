@@ -1,0 +1,9 @@
+node_modules
+.next
+.claude
+.git
+coverage
+*.tsbuildinfo
+.env
+.env*.local
+supabase/.temp

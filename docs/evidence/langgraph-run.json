@@ -1,0 +1,758 @@
+{
+  "mode": "SIMULACIÓN (LangGraph real, datos demo, sin LLM)",
+  "runId": "RUN-LG-DEMO-0001",
+  "seed": 1341727268,
+  "startedAt": "2026-12-13T17:58:03.271Z",
+  "wallClockMs": 308,
+  "agentsRegistered": 137,
+  "agentsExecuted": 137,
+  "checkpoints": 30,
+  "interrupts": [
+    {
+      "agentId": "AG-121",
+      "name": "Gestor de aprobaciones humanas",
+      "summary": "Se solicita aprobación humana del comparativo de cobertura y del envío de solicitudes."
+    }
+  ],
+  "warnings": [
+    {
+      "agentId": "AG-026",
+      "warning": "Clasificación arancelaria es propuesta, no dictamen"
+    },
+    {
+      "agentId": "AG-063",
+      "warning": "Datos de mercado sintéticos: no son cotizaciones reales"
+    },
+    {
+      "agentId": "AG-115",
+      "warning": "Listas de sanciones reales no conectadas"
+    },
+    {
+      "agentId": "AG-030",
+      "warning": "Proveedor sin verificar"
+    },
+    {
+      "agentId": "AG-132",
+      "warning": "Inconsistencia triangular de 18.5 pb: revisar dato desfasado"
+    },
+    {
+      "agentId": "AG-045",
+      "warning": "Tasa arancelaria supuesta: confirmar con LIGIE y agente aduanal"
+    },
+    {
+      "agentId": "AG-083",
+      "warning": "Proveedor único: concentración máxima"
+    },
+    {
+      "agentId": "AG-135",
+      "warning": "Pares sin sección local: CNY–HKD (no se asume independencia en exposiciones)"
+    },
+    {
+      "agentId": "AG-076",
+      "warning": "Sin datos de siniestros: parámetros son supuestos"
+    },
+    {
+      "agentId": "AG-079",
+      "warning": "Credibilidad insuficiente para tarificar"
+    },
+    {
+      "agentId": "AG-074",
+      "warning": "Sin integración con contraparte FX: estado «análisis»"
+    },
+    {
+      "agentId": "AG-091",
+      "warning": "Sin integración con aseguradora"
+    },
+    {
+      "agentId": "AG-093",
+      "warning": "Sin póliza: no afirmar cobertura"
+    }
+  ],
+  "outputs": {
+    "AG-001": {
+      "slug": "orchestrator",
+      "summary": "Coordinar el grafo de ejecución y el estado compartido del expediente. Revisó expediente con 0 dependencia(s) cumplida(s); entrega plan_de_ejecucion.",
+      "evidence": "96f951d4"
+    },
+    "AG-002": {
+      "slug": "planner",
+      "summary": "Derivar qué etapas y agentes requiere el expediente según tipo de operación. Revisó expediente, perfil con 1 dependencia(s) cumplida(s); entrega etapas_requeridas.",
+      "evidence": "c49ae807"
+    },
+    "AG-004": {
+      "slug": "checkpoints",
+      "summary": "Persistir el estado tras cada transición para reanudar. Revisó estado con 1 dependencia(s) cumplida(s); entrega checkpoint_id.",
+      "evidence": "18e275d0"
+    },
+    "AG-005": {
+      "slug": "retries",
+      "summary": "Aplicar límites de reintento y tiempo por agente. Revisó eventos_de_error con 1 dependencia(s) cumplida(s); entrega politica_de_reintento.",
+      "evidence": "8ab38c88"
+    },
+    "AG-014": {
+      "slug": "consent",
+      "summary": "Registrar finalidad, vigencia y revocación de cada consentimiento. Revisó consentimientos con 1 dependencia(s) cumplida(s); entrega consentimientos_vigentes.",
+      "evidence": "5b31eefe"
+    },
+    "AG-052": {
+      "slug": "country_dest",
+      "summary": "Resumir indicadores de México como destino. Revisó pais_destino con 1 dependencia(s) cumplida(s); entrega ficha_destino.",
+      "evidence": "c31307e0"
+    },
+    "AG-106": {
+      "slug": "claims_checker",
+      "summary": "Bloquear promesas de rendimiento, testimonios falsos y cifras sin fuente. Revisó textos con 1 dependencia(s) cumplida(s); entrega textos_aprobados.",
+      "evidence": "bca6d2ec"
+    },
+    "AG-119": {
+      "slug": "regulatory_boundary",
+      "summary": "Pay Mex actúa como proveedor tecnológico: sin emitir pólizas, sin ejecutar derivados, sin captar fondos.",
+      "evidence": "5d3867e5"
+    },
+    "AG-130": {
+      "slug": "model_registry",
+      "summary": "Versionar modelos, políticas y prompts con rollback. Revisó versiones con 1 dependencia(s) cumplida(s); entrega registro_modelos.",
+      "evidence": "fa2bc7c5"
+    },
+    "AG-003": {
+      "slug": "router",
+      "summary": "Asignar tareas a workers respetando dependencias. Revisó etapas_requeridas con 1 dependencia(s) cumplida(s); entrega cola_de_tareas.",
+      "evidence": "b33962b3"
+    },
+    "AG-015": {
+      "slug": "profile",
+      "summary": "Clasificar el perfil (emprendedor, tienda, usuario) sin inferir datos sensibles. Revisó perfil_declarado con 1 dependencia(s) cumplida(s); entrega perfil.",
+      "evidence": "540c4dfe"
+    },
+    "AG-036": {
+      "slug": "listing_moderation",
+      "summary": "Bloquear publicaciones engañosas, reseñas falsas y spam. Revisó publicaciones con 1 dependencia(s) cumplida(s); entrega publicaciones_moderadas.",
+      "evidence": "51967cee"
+    },
+    "AG-101": {
+      "slug": "shopify_connector",
+      "summary": "Shopify no conectado (sin OAuth). No se afirma conexión.",
+      "evidence": "6969cc1a"
+    },
+    "AG-120": {
+      "slug": "disclosures",
+      "summary": "Asegurar avisos de demo, riesgos y límites en cada salida. Revisó salidas con 1 dependencia(s) cumplida(s); entrega avisos_ok.",
+      "evidence": "a27c99bf"
+    },
+    "AG-129": {
+      "slug": "data_retention",
+      "summary": "Aplicar plazos de conservación y revocación de consentimiento. Revisó consentimientos_vigentes con 1 dependencia(s) cumplida(s); entrega plan_retencion.",
+      "evidence": "c3297643"
+    },
+    "AG-006": {
+      "slug": "concurrency",
+      "summary": "Limitar ejecuciones simultáneas por recurso. Revisó cola_de_tareas con 1 dependencia(s) cumplida(s); entrega slots_asignados.",
+      "evidence": "c71291a0"
+    },
+    "AG-016": {
+      "slug": "onboarding_checklist",
+      "summary": "Pedir solo los documentos necesarios según perfil y operación. Revisó perfil, tipo_operacion con 2 dependencia(s) cumplida(s); entrega checklist.",
+      "evidence": "8e9dfa73"
+    },
+    "AG-102": {
+      "slug": "csv_import",
+      "summary": "Importar catálogo cuando no hay conexión OAuth. Revisó csv con 1 dependencia(s) cumplida(s); entrega catalogo.",
+      "evidence": "8b6a07e5"
+    },
+    "AG-105": {
+      "slug": "social_metrics",
+      "summary": "Sin métricas reales conectadas; no se muestran cifras.",
+      "evidence": "ce8f5851"
+    },
+    "AG-107": {
+      "slug": "diagnosis",
+      "summary": "Evaluar procesos, datos y herramientas del cliente. Revisó formulario_diagnostico con 1 dependencia(s) cumplida(s); entrega diagnostico.",
+      "evidence": "2f164045"
+    },
+    "AG-122": {
+      "slug": "disputes",
+      "summary": "Atender reportes de fraude, bloqueos y disputas. Revisó reportes con 1 dependencia(s) cumplida(s); entrega casos.",
+      "evidence": "2f7108ef"
+    },
+    "AG-009": {
+      "slug": "kyc_person",
+      "summary": "Validar identificación oficial vigente cuando el servicio lo requiera. Revisó identificacion con 2 dependencia(s) cumplida(s); entrega estado_kyc.",
+      "evidence": "e7211b9a"
+    },
+    "AG-010": {
+      "slug": "kyb",
+      "summary": "Validar acta constitutiva y existencia de la empresa. Revisó acta_constitutiva con 2 dependencia(s) cumplida(s); entrega estado_kyb.",
+      "evidence": "ed8a8edf"
+    },
+    "AG-017": {
+      "slug": "intake",
+      "summary": "Recibir archivos en bucket privado con hash e inventario. Revisó archivos con 1 dependencia(s) cumplida(s); entrega inventario_documental.",
+      "evidence": "a4fd85cc"
+    },
+    "AG-108": {
+      "slug": "scoping",
+      "summary": "Traducir el diagnóstico en alcance, entregables y exclusiones. Revisó diagnostico con 1 dependencia(s) cumplida(s); entrega alcance.",
+      "evidence": "d3a43534"
+    },
+    "AG-011": {
+      "slug": "rfc",
+      "summary": "RFC IDB200101AB1 con estructura válida de persona moral (formato; no consulta al SAT).",
+      "evidence": "97e48f4b"
+    },
+    "AG-012": {
+      "slug": "curp",
+      "summary": "No aplica: el importador es persona moral; la CURP solo se pide al representante si el trámite lo exige.",
+      "evidence": "c5cdf139"
+    },
+    "AG-013": {
+      "slug": "representative",
+      "summary": "Confirmar que el representante tiene poderes suficientes. Revisó poderes, identificacion con 2 dependencia(s) cumplida(s); entrega representacion_valida.",
+      "evidence": "90e1a5d2"
+    },
+    "AG-018": {
+      "slug": "doc_classifier",
+      "summary": "Identificar tipo de documento (factura, packing list, BL…). Revisó inventario_documental con 1 dependencia(s) cumplida(s); entrega documentos_clasificados.",
+      "evidence": "d1117255"
+    },
+    "AG-109": {
+      "slug": "estimator",
+      "summary": "Estimar semanas y esfuerzo con rangos, no promesas. Revisó alcance con 1 dependencia(s) cumplida(s); entrega estimacion.",
+      "evidence": "51568247"
+    },
+    "AG-110": {
+      "slug": "pricing_tiers",
+      "summary": "Separar qué es gratuito (con límites) y qué tiene costo. Revisó alcance con 1 dependencia(s) cumplida(s); entrega niveles.",
+      "evidence": "3609b5b8"
+    },
+    "AG-111": {
+      "slug": "solution_architect",
+      "summary": "Diseñar arquitectura de agentes, datos e integraciones. Revisó alcance con 1 dependencia(s) cumplida(s); entrega arquitectura.",
+      "evidence": "c4d5b76c"
+    },
+    "AG-116": {
+      "slug": "pep",
+      "summary": "Detectar PEP para debida diligencia reforzada. Revisó estado_kyc con 2 dependencia(s) cumplida(s); entrega resultado_pep.",
+      "evidence": "d87392af"
+    },
+    "AG-019": {
+      "slug": "pii_redactor",
+      "summary": "Ocultar datos personales en logs y vistas no autorizadas. Revisó documentos_clasificados con 1 dependencia(s) cumplida(s); entrega vista_redactada.",
+      "evidence": "a7b674a9"
+    },
+    "AG-020": {
+      "slug": "ocr_engine",
+      "summary": "Extraer texto y campos de los documentos. Revisó documentos_clasificados con 1 dependencia(s) cumplida(s); entrega campos_extraidos.",
+      "evidence": "32eb8322"
+    },
+    "AG-112": {
+      "slug": "agent_designer",
+      "summary": "Definir agentes con entradas, salidas, políticas y pruebas. Revisó arquitectura con 2 dependencia(s) cumplida(s); entrega fichas_agentes.",
+      "evidence": "03624c60"
+    },
+    "AG-113": {
+      "slug": "integration_planner",
+      "summary": "Planear integraciones con APIs oficiales y permisos mínimos. Revisó arquitectura con 1 dependencia(s) cumplida(s); entrega plan_integraciones.",
+      "evidence": "86ae0ef3"
+    },
+    "AG-114": {
+      "slug": "proposal",
+      "summary": "Redactar propuesta revisada por un humano antes de enviarse. Revisó alcance, estimacion, niveles con 3 dependencia(s) cumplida(s); entrega propuesta.",
+      "evidence": "81fdf6a4"
+    },
+    "AG-021": {
+      "slug": "layout",
+      "summary": "Reconstruir tablas y renglones de mercancía. Revisó campos_extraidos con 1 dependencia(s) cumplida(s); entrega partidas.",
+      "evidence": "dbd8906f"
+    },
+    "AG-022": {
+      "slug": "ocr_quality",
+      "summary": "Medir confianza de extracción y marcar campos dudosos. Revisó campos_extraidos con 1 dependencia(s) cumplida(s); entrega calidad_ocr.",
+      "evidence": "fe5582e7"
+    },
+    "AG-025": {
+      "slug": "bl",
+      "summary": "Verificar consignatario, puertos y fechas del conocimiento de embarque. Revisó campos_extraidos con 1 dependencia(s) cumplida(s); entrega bl_validado.",
+      "evidence": "4a50a042"
+    },
+    "AG-027": {
+      "slug": "origin_cert",
+      "summary": "Verificar si aplica y si es consistente con la ruta. Revisó campos_extraidos con 1 dependencia(s) cumplida(s); entrega origen_validado.",
+      "evidence": "3e065440"
+    },
+    "AG-023": {
+      "slug": "invoice_semantic",
+      "summary": "Suma de partidas 558,000 CNY = total declarado 558,000 CNY.",
+      "evidence": "613ac948"
+    },
+    "AG-024": {
+      "slug": "packing",
+      "summary": "760 bultos; cantidades por partida coinciden con la factura.",
+      "evidence": "2809c53d"
+    },
+    "AG-026": {
+      "slug": "hs_code",
+      "summary": "Fracciones propuestas: 4202.31, 4202.92, 4202.32. Requieren confirmación del agente aduanal.",
+      "evidence": "ce33dbfd"
+    },
+    "AG-028": {
+      "slug": "doc_consistency",
+      "summary": "Cruzar factura, packing, BL y origen; bloquear si hay contradicciones. Revisó factura_validada, conciliacion_packing, bl_validado con 4 dependencia(s) cumplida(s); entrega expediente_documental_ok.",
+      "evidence": "5e7afdb3"
+    },
+    "AG-032": {
+      "slug": "price_benchmark",
+      "summary": "Comparar precio unitario contra referencias con fuente y fecha. Revisó partidas con 1 dependencia(s) cumplida(s); entrega desviacion_precio.",
+      "evidence": "d2f256b9"
+    },
+    "AG-033": {
+      "slug": "moq",
+      "summary": "Leer cantidad mínima, plazos de pago y anticipo. Revisó factura_validada con 1 dependencia(s) cumplida(s); entrega condiciones.",
+      "evidence": "a7999589"
+    },
+    "AG-034": {
+      "slug": "incoterm",
+      "summary": "Determinar quién asume flete, seguro y riesgo en cada tramo. Revisó factura_validada con 1 dependencia(s) cumplida(s); entrega reparto_de_riesgos.",
+      "evidence": "fe4baa24"
+    },
+    "AG-061": {
+      "slug": "currency_id",
+      "summary": "Factura en CNY; flete en USD. Liquidación desde MXN.",
+      "evidence": "6a407080"
+    },
+    "AG-062": {
+      "slug": "due_date",
+      "summary": "Pago de 558,000 CNY a 75 días; flete 9,800 USD.",
+      "evidence": "a378b888"
+    },
+    "AG-029": {
+      "slug": "supplier_registry",
+      "summary": "Normalizar datos del proveedor y su jurisdicción. Revisó datos_proveedor con 1 dependencia(s) cumplida(s); entrega proveedor_normalizado.",
+      "evidence": "45f6549c"
+    },
+    "AG-039": {
+      "slug": "route_planner",
+      "summary": "Definir tramos origen–puerto–destino. Revisó bl_validado, reparto_de_riesgos con 2 dependencia(s) cumplida(s); entrega ruta.",
+      "evidence": "37f807ac"
+    },
+    "AG-043": {
+      "slug": "customs_broker",
+      "summary": "Preparar paquete para el agente aduanal autorizado. Revisó fraccion_propuesta, expediente_documental_ok con 2 dependencia(s) cumplida(s); entrega paquete_aduanal.",
+      "evidence": "9c09d2ac"
+    },
+    "AG-044": {
+      "slug": "nom_permits",
+      "summary": "Listar permisos/NOM aplicables a la fracción para revisión. Revisó fraccion_propuesta con 1 dependencia(s) cumplida(s); entrega permisos_requeridos.",
+      "evidence": "b029f6b9"
+    },
+    "AG-056": {
+      "slug": "export_controls",
+      "summary": "Detectar mercancías de uso dual o restringidas. Revisó partidas con 1 dependencia(s) cumplida(s); entrega controles.",
+      "evidence": "aef4400e"
+    },
+    "AG-063": {
+      "slug": "market_data",
+      "summary": "5 cotizaciones cargadas (sintéticas, fecha 2026-12-13).",
+      "evidence": "39e24fd7"
+    },
+    "AG-031": {
+      "slug": "counterparty_history",
+      "summary": "Resumir operaciones previas registradas en la plataforma. Revisó proveedor_normalizado con 1 dependencia(s) cumplida(s); entrega historial.",
+      "evidence": "71f02988"
+    },
+    "AG-037": {
+      "slug": "fraud_signals",
+      "summary": "Marcar cambios de cuenta de cobro, urgencias y datos inconsistentes. Revisó proveedor_normalizado, condiciones con 2 dependencia(s) cumplida(s); entrega alertas_fraude.",
+      "evidence": "dc518663"
+    },
+    "AG-040": {
+      "slug": "port_congestion",
+      "summary": "Registrar demoras con fuente y fecha; sin fuente, marcar supuesto. Revisó ruta con 1 dependencia(s) cumplida(s); entrega demora_estimada.",
+      "evidence": "97ebdeee"
+    },
+    "AG-042": {
+      "slug": "transport_mode",
+      "summary": "Comparar marítimo, aéreo y terrestre en costo y tiempo. Revisó ruta con 1 dependencia(s) cumplida(s); entrega modo_recomendado.",
+      "evidence": "0c75248d"
+    },
+    "AG-050": {
+      "slug": "last_mile",
+      "summary": "Planear entrega del puerto al almacén del importador. Revisó ruta con 1 dependencia(s) cumplida(s); entrega entrega.",
+      "evidence": "d0607997"
+    },
+    "AG-051": {
+      "slug": "country_origin",
+      "summary": "Resumir indicadores del país de origen con fuente, fecha y confianza. Revisó pais_origen con 1 dependencia(s) cumplida(s); entrega ficha_origen.",
+      "evidence": "96611ce8"
+    },
+    "AG-064": {
+      "slug": "exposure_builder",
+      "summary": "Exposición: 558,000 CNY + 9,800 USD ≈ 1,580,835 MXN al spot coherente.",
+      "evidence": "2acec671"
+    },
+    "AG-066": {
+      "slug": "vol_estimator",
+      "summary": "Volatilidades anuales pegadas: USD 13.0 %, CNY 12.1 %, HKD 12.6 %.",
+      "evidence": "a20fef30"
+    },
+    "AG-067": {
+      "slug": "corr_estimator",
+      "summary": "Correlación CNY–USD (vs MXN) 0.70: no se asume independencia.",
+      "evidence": "1135b470"
+    },
+    "AG-115": {
+      "slug": "sanctions_screen",
+      "summary": "Sin coincidencias en listas configuradas para demo (las listas reales no están conectadas).",
+      "evidence": "d78b19ce"
+    },
+    "AG-131": {
+      "slug": "quote_graph",
+      "summary": "Gráfica de monedas: 4 vértices, 5 aristas; dim H¹ = 2.",
+      "evidence": "55203224"
+    },
+    "AG-030": {
+      "slug": "supplier_verification",
+      "summary": "Proveedor NO verificado: falta proceso documental real.",
+      "evidence": "211c94fa"
+    },
+    "AG-041": {
+      "slug": "transit_time",
+      "summary": "Estimar días de tránsito y su incertidumbre. Revisó ruta, demora_estimada con 2 dependencia(s) cumplida(s); entrega dias_transito.",
+      "evidence": "59d2e82c"
+    },
+    "AG-047": {
+      "slug": "freight_cost",
+      "summary": "Estimar flete internacional y seguro según Incoterm. Revisó ruta, reparto_de_riesgos con 2 dependencia(s) cumplida(s); entrega flete.",
+      "evidence": "47b8cb21"
+    },
+    "AG-053": {
+      "slug": "supply_concentration",
+      "summary": "Un país de origen en el historial demo (HHI 10 000).",
+      "evidence": "78e01dc1"
+    },
+    "AG-054": {
+      "slug": "trade_agreements",
+      "summary": "Identificar tratado aplicable o ausencia de él. Revisó ficha_origen, fraccion_propuesta con 2 dependencia(s) cumplida(s); entrega tratado_aplicable.",
+      "evidence": "13dbc86f"
+    },
+    "AG-055": {
+      "slug": "antidumping",
+      "summary": "Verificar medidas antidumping vigentes para la fracción. Revisó fraccion_propuesta, pais_origen con 2 dependencia(s) cumplida(s); entrega medidas.",
+      "evidence": "78cbce33"
+    },
+    "AG-057": {
+      "slug": "political_risk",
+      "summary": "Clasificar eventos confirmados vs hipótesis, con metodología. Revisó ficha_origen, ficha_destino con 2 dependencia(s) cumplida(s); entrega riesgo_politico.",
+      "evidence": "6ec22513"
+    },
+    "AG-058": {
+      "slug": "macro",
+      "summary": "Registrar tasas de interés e inflación con fuente y fecha. Revisó ficha_origen, ficha_destino con 2 dependencia(s) cumplida(s); entrega supuestos_macro.",
+      "evidence": "45849d40"
+    },
+    "AG-059": {
+      "slug": "capital_controls",
+      "summary": "Revisar restricciones a pagos internacionales. Revisó ficha_origen con 1 dependencia(s) cumplida(s); entrega restricciones_pago.",
+      "evidence": "2d7f3bb4"
+    },
+    "AG-065": {
+      "slug": "netting",
+      "summary": "Compensar cobros y pagos en la misma moneda y plazo. Revisó exposiciones con 1 dependencia(s) cumplida(s); entrega exposicion_neta.",
+      "evidence": "0d4d9ec9"
+    },
+    "AG-082": {
+      "slug": "stress",
+      "summary": "Peor escenario hipotético: Choque severo: peso −25 % ⇒ +395,209 MXN.",
+      "evidence": "71f05ae1"
+    },
+    "AG-117": {
+      "slug": "aml_patterns",
+      "summary": "Detectar patrones inusuales en montos y frecuencia. Revisó calendario_pagos, historial con 2 dependencia(s) cumplida(s); entrega alertas_aml.",
+      "evidence": "8f59e47f"
+    },
+    "AG-132": {
+      "slug": "cohomology",
+      "summary": "Holonomía máxima -18.5 pb en ciclo USD→MXN→CNY. Obstrucción no nula: hay una cotización inconsistente.",
+      "evidence": "8bd73316"
+    },
+    "AG-134": {
+      "slug": "local_cov",
+      "summary": "3 secciones locales de covarianza por corredor.",
+      "evidence": "ced76671"
+    },
+    "AG-045": {
+      "slug": "tariff",
+      "summary": "IGI 316,167 MXN con tasa supuesta 20 % (supuesto demo — no es dato oficial).",
+      "evidence": "4dfd74d4"
+    },
+    "AG-049": {
+      "slug": "storage",
+      "summary": "Estimar almacenaje y demoras con supuestos explícitos. Revisó dias_transito con 1 dependencia(s) cumplida(s); entrega gastos_puerto.",
+      "evidence": "dd024e3f"
+    },
+    "AG-060": {
+      "slug": "scenario_writer",
+      "summary": "Redactar escenarios etiquetados como hipótesis, nunca como predicción. Revisó riesgo_politico, medidas con 3 dependencia(s) cumplida(s); entrega escenarios_narrativos.",
+      "evidence": "6c0b3ad6"
+    },
+    "AG-070": {
+      "slug": "forward_pricer",
+      "summary": "Forwards indicativos: CNY 2.5418, USD 18.3210 (no son cotización).",
+      "evidence": "f5f0ec44"
+    },
+    "AG-083": {
+      "slug": "concentration",
+      "summary": "Concentración: 100 % proveedor único en China (HHI 10 000). Alta.",
+      "evidence": "afb4fe3a"
+    },
+    "AG-085": {
+      "slug": "counterparty_quant",
+      "summary": "Estimar exposición a incumplimiento del proveedor (anticipos). Revisó condiciones, estado_verificacion con 2 dependencia(s) cumplida(s); entrega exposicion_contraparte.",
+      "evidence": "9ea2a2b7"
+    },
+    "AG-118": {
+      "slug": "client_risk",
+      "summary": "Combinar KYC, PEP, listas y AML en un nivel de riesgo. Revisó resultado_listas, resultado_pep, alertas_aml con 3 dependencia(s) cumplida(s); entrega nivel_riesgo_cliente.",
+      "evidence": "aa5555cf"
+    },
+    "AG-133": {
+      "slug": "global_section",
+      "summary": "Sección global: CNY/MXN coherente 2.5132 (vs cotizado 2.515).",
+      "evidence": "a10ebef7"
+    },
+    "AG-135": {
+      "slug": "descent",
+      "summary": "Pegado de 3 factores; discrepancia máxima en traslapes 4.9 %.",
+      "evidence": "e7ae8de3"
+    },
+    "AG-046": {
+      "slug": "vat_dta",
+      "summary": "DTA 12,647 MXN, IVA 305,544 MXN, PRV 290 MXN.",
+      "evidence": "ccf6f23b"
+    },
+    "AG-068": {
+      "slug": "fx_scenarios",
+      "summary": "Escenarios t de Student (ν=5), 6,000 trayectorias, semilla 1341727268.",
+      "evidence": "1dd2efd7"
+    },
+    "AG-071": {
+      "slug": "option_pricer",
+      "summary": "Call CNY ATM-forward indicativa: 0.0549 MXN por CNY (≈ 30,621 MXN).",
+      "evidence": "6fdee0d8"
+    },
+    "AG-136": {
+      "slug": "psd_projector",
+      "summary": "Covarianza ajustada semidefinida positiva.",
+      "evidence": "09d3fbfb"
+    },
+    "AG-048": {
+      "slug": "landed_cost",
+      "summary": "Costo puesto estimado 2,215,483 MXN (valor aduana 1,580,835 MXN).",
+      "evidence": "aa497bb7"
+    },
+    "AG-069": {
+      "slug": "liquidity",
+      "summary": "Medir si la caja soporta escenarios adversos de pago. Revisó escenarios_fx, calendario_pagos con 2 dependencia(s) cumplida(s); entrega brecha_liquidez.",
+      "evidence": "8fc1d97d"
+    },
+    "AG-084": {
+      "slug": "tail_dependence",
+      "summary": "Medir co-movimientos extremos entre monedas. Revisó escenarios_fx con 2 dependencia(s) cumplida(s); entrega dependencia_cola.",
+      "evidence": "6dfe8ca6"
+    },
+    "AG-137": {
+      "slug": "coherence_report",
+      "summary": "Explicar obstrucciones y su efecto en el riesgo, sin prometer resultados. Revisó obstruccion_h1, covarianza_psd con 3 dependencia(s) cumplida(s); entrega reporte_coherencia.",
+      "evidence": "e6a940a7"
+    },
+    "AG-075": {
+      "slug": "exposure_def",
+      "summary": "Definir unidad de exposición, periodo y qué cuenta como siniestro. Revisó ruta, costo_puesto con 1 dependencia(s) cumplida(s); entrega definicion_exposicion.",
+      "evidence": "c900cac7"
+    },
+    "AG-089": {
+      "slug": "cargo_intake",
+      "summary": "Solicitud de seguro: 3 partidas, ruta Shenzhen → Yantian → Manzanillo → Guadalajara, FOB Yantian.",
+      "evidence": "ec80a94f"
+    },
+    "AG-097": {
+      "slug": "demand",
+      "summary": "Estimar demanda con fuentes y fechas; sin fuente, marcar supuesto. Revisó partidas, datos_de_venta con 1 dependencia(s) cumplida(s); entrega demanda.",
+      "evidence": "4a3267c9"
+    },
+    "AG-104": {
+      "slug": "margin_calc",
+      "summary": "Margen con costo puesto, impuestos, comisiones y marketing. Revisó costo_puesto, precio_venta con 1 dependencia(s) cumplida(s); entrega margen.",
+      "evidence": "d9f37bf5"
+    },
+    "AG-123": {
+      "slug": "reconciliation",
+      "summary": "Conciliar factura, pagos programados y costos. Revisó costo_puesto, calendario_pagos con 2 dependencia(s) cumplida(s); entrega conciliacion.",
+      "evidence": "71138c2b"
+    },
+    "AG-035": {
+      "slug": "match_engine",
+      "summary": "Recomendar proveedores/compradores con explicación (categoría, precio, MOQ, logística). Revisó perfil, partidas con 2 dependencia(s) cumplida(s); entrega coincidencias_explicadas.",
+      "evidence": "ab7f52eb"
+    },
+    "AG-076": {
+      "slug": "claims_data",
+      "summary": "0 siniestros históricos válidos: no hay muestra para calibrar.",
+      "evidence": "ccdfdaf2"
+    },
+    "AG-090": {
+      "slug": "coverage_mapper",
+      "summary": "Explicar qué cubre y qué no una póliza tipo, sin inventar primas. Revisó solicitud_carga con 1 dependencia(s) cumplida(s); entrega mapa_coberturas.",
+      "evidence": "39b29163"
+    },
+    "AG-098": {
+      "slug": "audience",
+      "summary": "Segmentar sin usar datos de identidad para publicidad. Revisó demanda con 2 dependencia(s) cumplida(s); entrega segmentos.",
+      "evidence": "482c4405"
+    },
+    "AG-038": {
+      "slug": "sourcing",
+      "summary": "Preparar solicitud de cotización a proveedores verificados. Revisó necesidad_de_compra con 1 dependencia(s) cumplida(s); entrega rfq.",
+      "evidence": "090f3fc9"
+    },
+    "AG-077": {
+      "slug": "frequency",
+      "summary": "λ supuesta 0.015 siniestros por embarque × 24 embarques/año.",
+      "evidence": "0fbafde7"
+    },
+    "AG-078": {
+      "slug": "severity",
+      "summary": "Severidad lognormal supuesta: media 180,000 MXN, CV 1.8.",
+      "evidence": "8d1661b8"
+    },
+    "AG-079": {
+      "slug": "credibility",
+      "summary": "Credibilidad Z = 0.00.",
+      "evidence": "a9f77189"
+    },
+    "AG-099": {
+      "slug": "content",
+      "summary": "Redactar borradores que un humano revisa antes de publicar. Revisó segmentos con 2 dependencia(s) cumplida(s); entrega borradores.",
+      "evidence": "9643fdd3"
+    },
+    "AG-103": {
+      "slug": "campaign",
+      "summary": "Planear campañas con presupuesto y métricas reales. Revisó segmentos, margen con 2 dependencia(s) cumplida(s); entrega campana.",
+      "evidence": "ab44c118"
+    },
+    "AG-080": {
+      "slug": "monte_carlo",
+      "summary": "Costo presupuestado al forward 1,597,878 MXN; P95 sin cobertura 1,738,325 MXN.",
+      "evidence": "ad4a61eb"
+    },
+    "AG-100": {
+      "slug": "affiliate_terms",
+      "summary": "Exigir términos transparentes en campañas de afiliación. Revisó campana con 1 dependencia(s) cumplida(s); entrega terminos_ok.",
+      "evidence": "9f5d0c59"
+    },
+    "AG-081": {
+      "slug": "var_es",
+      "summary": "Sin cobertura: VaR99 246,554 MXN, ES99 353,500 MXN.",
+      "evidence": "a41b139b"
+    },
+    "AG-072": {
+      "slug": "hedge_comparator",
+      "summary": "Sin cobertura: ES99 353,500 · Forward 50 %: ES99 176,750 · Forward 100 %: ES99 0 · Opción call 100 % (indicativa): ES99 35,300",
+      "evidence": "fa884d94"
+    },
+    "AG-086": {
+      "slug": "capital",
+      "summary": "Carga: pérdida esperada 61,854 MXN/año; VaR99.5 1,292,992; capital indicativo 1,231,138 MXN (analítico).",
+      "evidence": "8358150d"
+    },
+    "AG-088": {
+      "slug": "backtest",
+      "summary": "Comparar VaR contra excedencias y documentar riesgo de modelo. Revisó var_es con 2 dependencia(s) cumplida(s); entrega reporte_backtest.",
+      "evidence": "4a8843ba"
+    },
+    "AG-073": {
+      "slug": "hedge_ratio",
+      "summary": "Menor protección dentro del apetito (ES99 ≤ 180,000 MXN): Forward 50 %.",
+      "evidence": "d22d2d90"
+    },
+    "AG-087": {
+      "slug": "reserve_lab",
+      "summary": "Simulación de reservas completada. Sin captación ni movimiento de fondos.",
+      "evidence": "842bc059"
+    },
+    "AG-121": {
+      "slug": "approvals",
+      "summary": "Se solicita aprobación humana del comparativo de cobertura y del envío de solicitudes. Aprobado por revisor-demo (aprobación de prueba).",
+      "evidence": "e13f2a21"
+    },
+    "AG-007": {
+      "slug": "hitl",
+      "summary": "Decisión humana registrada y propagada al grafo.",
+      "evidence": "554b597a"
+    },
+    "AG-074": {
+      "slug": "fx_quote_request",
+      "summary": "Solicitud de cotización preparada. No enviada: no hay contraparte autorizada integrada.",
+      "evidence": "14cf4d31"
+    },
+    "AG-091": {
+      "slug": "insurer_router",
+      "summary": "No enviada: no hay aseguradora autorizada integrada.",
+      "evidence": "238dfcaa"
+    },
+    "AG-124": {
+      "slug": "audit_log",
+      "summary": "Escribir eventos append-only con actor, acción y hash. Revisó eventos con 2 dependencia(s) cumplida(s); entrega bitacora.",
+      "evidence": "4863375a"
+    },
+    "AG-126": {
+      "slug": "report",
+      "summary": "Reporte generado con 123 salidas de agentes y sus evidencias.",
+      "evidence": "16f57764"
+    },
+    "AG-008": {
+      "slug": "evolution",
+      "summary": "Proponer mejoras de agentes con pruebas offline y revisión humana; nunca auto-desplegar. Revisó metricas_de_calidad, errores_recurrentes con 2 dependencia(s) cumplida(s); entrega propuesta_de_version.",
+      "evidence": "c1259392"
+    },
+    "AG-092": {
+      "slug": "insurance_quote_tracker",
+      "summary": "Estado de cotización de seguro: sin enviar.",
+      "evidence": "b20b566d"
+    },
+    "AG-096": {
+      "slug": "product_separation",
+      "summary": "Seguro de carga y cobertura FX se mantienen como solicitudes separadas.",
+      "evidence": "ca0fb686"
+    },
+    "AG-125": {
+      "slug": "evidence_vault",
+      "summary": "Guardar hashes de entradas/salidas de cada agente. Revisó evidencias con 1 dependencia(s) cumplida(s); entrega indice_evidencias.",
+      "evidence": "ea3df608"
+    },
+    "AG-127": {
+      "slug": "security_monitor",
+      "summary": "Revisar accesos anómalos y secretos expuestos. Revisó eventos con 1 dependencia(s) cumplida(s); entrega alertas_seguridad.",
+      "evidence": "96b53ef1"
+    },
+    "AG-128": {
+      "slug": "access_review",
+      "summary": "Verificar aislamiento multi-tenant y permisos mínimos. Revisó politicas_rls con 1 dependencia(s) cumplida(s); entrega revision_accesos.",
+      "evidence": "d8df663c"
+    },
+    "AG-093": {
+      "slug": "policy_verifier",
+      "summary": "No existe póliza emitida: la mercancía NO está asegurada por Pay Mex Safe.",
+      "evidence": "a5c4e0b7"
+    },
+    "AG-094": {
+      "slug": "claims_intake",
+      "summary": "No aplica: sin póliza vigente no hay aviso de siniestro.",
+      "evidence": "3f5b4dd5"
+    },
+    "AG-095": {
+      "slug": "claims_docs",
+      "summary": "No aplica en esta ejecución.",
+      "evidence": "a8421bca"
+    }
+  }
+}
